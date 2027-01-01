@@ -22,7 +22,7 @@ main{flex:1;overflow-y:auto}
 header{background:#e6e4df;position:relative;z-index:2}#topimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 header .w{position:relative;height:124px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding-block:16px 10px}header.low .w{height:82px}
 header h1{background:#ffffffd9;padding:7px 14px 9px;font:400 27px/1.05 "Potta One","Zen Kaku Gothic New",sans-serif;border-radius:16px}
-#bkbtn{right:68px!important}#viewbtn{right:120px!important}#topbtn,#viewbtn,#bkbtn{position:absolute;top:16px;right:16px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:#fffffff0;border-radius:50%}#topbtn svg,#viewbtn svg,#bkbtn svg{width:24px;height:24px}
+#bkbtn{right:68px!important}#bkbtn span{display:none}.pc #bkbtn{display:flex;align-items:center;gap:9px;width:auto;padding:0 16px 0 12px;border-radius:22px;font-size:16px}.pc #bkbtn span{display:inline}#topbtn,#bkbtn{position:absolute;top:16px;right:16px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:#fffffff0;border-radius:50%}#topbtn svg,#bkbtn svg{width:24px;height:24px}
 #tops,#bkmenu{position:absolute;top:66px;right:16px;width:232px;background:#fff;border-radius:6px;padding:6px;box-shadow:0 6px 28px #00000047;display:grid}
 #tops button,#bkmenu button{background:none;display:flex;align-items:center;gap:12px;padding:5px 8px;min-height:50px;text-align:left;border-radius:4px}#tops [aria-pressed=true]{background:var(--fill);font-weight:700}#tops img,#tops svg{width:54px;height:38px;border-radius:3px;object-fit:cover;flex:none}#tops svg{padding:7px 0;fill:var(--ink);background:var(--fill)}#tops button:hover,#bkmenu button:hover{background:var(--fill)}
 .body{padding-block:18px 32px;display:grid;gap:18px}
@@ -76,7 +76,6 @@ input[type=range]{width:100%;height:36px;accent-color:var(--blue);margin:0}#fito
 .empty{display:grid;gap:14px;justify-items:start;max-width:520px}.empty svg{width:100%;height:auto;border-radius:4px}
 dialog{border:0;border-radius:6px;padding:18px;width:min(100% - 24px,400px);color:var(--ink);background:#fff}dialog::backdrop{background:#17130a99}dialog .row{margin-top:16px}
 #toast:has(button){pointer-events:auto;padding-block:5px}#toast button{background:none;color:#ffd98a;text-decoration:underline;margin-left:8px;padding:6px 8px}#toast{z-index:9;position:fixed;left:50%;translate:-50%;top:28px;pointer-events:none;background:var(--ink);color:#fff;padding:12px 18px;border-radius:4px;font-weight:500;width:max-content;max-width:calc(100% - 32px)}
-@media(pointer:coarse) and (max-width:619px){#viewbtn{display:none}}
 /* phone view in a wide window: one phone-wide column */
 @media(min-width:480px){html{background:#d3d0c9}body.ph{width:430px;margin-inline:auto;box-shadow:0 0 40px #00000038}.ph #plus,.ph #sizebtn{right:16px}}
 /* computer view: menu at the side, photos beside their controls */
@@ -92,7 +91,7 @@ dialog{border:0;border-radius:6px;padding:18px;width:min(100% - 24px,400px);colo
 @media(max-width:899px){.pc nav .w{width:104px;left:-104px;padding:16px 8px}.pc nav .w::after{width:20px}.pc nav .w button{flex-direction:column;gap:3px;font-size:15px;border-radius:12px}.pc main .w{padding-inline:20px}.pc #form{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none}.pc #form>*,.pc #form>#shotbox{grid-column:1;grid-row:auto}.pc #outfit:has(.stage,.fits,.big){column-gap:28px}}
 #bkmenu svg{width:24px;height:24px;flex:none}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fdf1d6;border-radius:6px;padding:10px 14px;font-size:15px}.bar p{flex:1 1 100%}.bar button{background:#fff;min-height:40px;font-size:15px}.bar[hidden]{display:none}.bkb{display:grid;gap:8px;margin-top:16px}#bkd p+p{margin-top:8px}#bkd [hidden]{display:none}header .w{padding-top:max(16px,env(safe-area-inset-top))}</style></head><body>
 <main id="main">
-<header id="top"><img id="topimg" src="tops/wave.jpg" alt=""><div class="w"><h1 id="title">My closet</h1><button id="viewbtn"></button><button type="button" id="bkbtn" aria-label="Save or import" title="Save or import" aria-expanded="false" aria-controls="bkmenu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M4 4h12.500L20 7.500V20H4z"/><path d="M8 4v5h7V4M7.500 20v-6.500h9V20"/></svg></button><button id="topbtn" aria-label="Change the picture" title="Change the picture" aria-expanded="false" aria-controls="tops"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.500" r="1.600" fill="#d7361c" stroke="none"/><path d="m3.500 17 5.500-6 4.500 5 2.500-2.500 4.500 4"/></svg></button><div id="bkmenu" role="group" aria-label="Save or import" hidden><button type="button" id="bksaveall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3-3 1.400 1.400L12 15.800l-5.400-5.400L8 9l3 3zM4 17h2v2h12v-2h2v4H4z"/></svg>Save my closet</button><button type="button" id="bkopen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 16h2V7l3 3 1.400-1.400L12 3.200 6.600 8.600 8 10l3-3zM4 17h2v2h12v-2h2v4H4z"/></svg>Import my closet</button></div><div id="tops" role="group" aria-label="Picture at the top" hidden></div></div></header>
+<header id="top"><img id="topimg" src="tops/wave.jpg" alt=""><div class="w"><h1 id="title">My closet</h1><button type="button" id="bkbtn" aria-label="Save or import" title="Save or import" aria-expanded="false" aria-controls="bkmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500Q3 3 4.500 3H17l4 4v12.500q0 1.500-1.500 1.500h-15Q3 21 3 19.500z" fill="#1c2f57"/><path d="M7 3h9v6H7z" fill="#fff"/><path d="M12.500 4.200h2v3.600h-2z" fill="#d7361c"/><path d="M6 12.500h12V21H6z" fill="#fff"/><path d="M8 15h8M8 18h8" stroke="#1c2f57" stroke-width="1.300"/></svg><span>Save or import</span></button><button id="topbtn" aria-label="Change the picture" title="Change the picture" aria-expanded="false" aria-controls="tops"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.500" r="1.600" fill="#d7361c" stroke="none"/><path d="m3.500 17 5.500-6 4.500 5 2.500-2.500 4.500 4"/></svg></button><div id="bkmenu" role="group" aria-label="Save or import" hidden><button type="button" id="bksaveall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3-3 1.400 1.400L12 15.800l-5.400-5.400L8 9l3 3zM4 17h2v2h12v-2h2v4H4z"/></svg>Save my closet</button><button type="button" id="bkopen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 16h2V7l3 3 1.400-1.400L12 3.200 6.600 8.600 8 10l3-3zM4 17h2v2h12v-2h2v4H4z"/></svg>Import my closet</button></div><div id="tops" role="group" aria-label="Picture at the top" hidden></div></div></header>
 <section id="v-closet"><div class="w body">
 <p id="status" role="status">Opening your closet…</p>
 <div class="empty" id="empty" hidden>
@@ -156,13 +155,12 @@ const drop=id=>{if(id&&assets)assets.delete(id).catch(()=>{})};
 // picture at the top
 const TOPS={wave:['The great wave','wave.jpg','30% 25%'],blossoms:['Cherry blossoms','blossoms.svg','50% 35%'],castle:['Japanese castle','castle.svg','50% 40%'],cats:['Cats','cats.svg','75% 50%'],festival:['Festival','festival.svg','50% 45%']};
 let topReady=false,top={pick:'wave'},topBusy=Promise.resolve();try{const t=localStorage.getItem('top');if(TOPS[t])top.pick=t}catch{}
-// phone or computer view: each device keeps its own choice; a narrow window always gets the phone view
-let want=null;try{want=localStorage.getItem('view')}catch{}
-const ICON={pc:'<rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M12 16v4M8 20h8"/>',ph:'<rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.500h2"/>'};
-const isPc=()=>innerWidth>=620&&(want?want==='pc':innerWidth>=900);
+// phone view on phones, also when turned sideways; computer view on computers and wide tablets; a narrow window gets the phone view because it fits
+try{localStorage.removeItem('view')}catch{}
+const mouse=matchMedia('(hover:hover) and (pointer:fine)'),isPc=()=>innerWidth>=620&&Math.min(screen.width,screen.height)>=600&&(mouse.matches||innerWidth>=900);
 const applyView=()=>{const pc=isPc(),c=document.body.classList;if(c.contains(pc?'pc':'ph'))return;const rails=view==='outfit'&&!onMe&&!favs;if(rails)for(const k of['Top','Bottom'])sel[k]=atRail(k)?.id;
- c.toggle('pc',pc);c.toggle('ph',!pc);const t=pc?'Switch to phone view':'Switch to computer view',b=$('viewbtn');b.title=t;b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${ICON[pc?'ph':'pc']}</svg>`;if(rails)toRails()};
-addEventListener('resize',applyView);
+ c.toggle('pc',pc);c.toggle('ph',!pc);if(rails)toRails()};
+addEventListener('resize',applyView);mouse.addEventListener?.('change',applyView);
 const rTop=()=>{const own=top.own&&blobUrl(top.own),k=top.pick==='own'&&own?'own':TOPS[top.pick]?top.pick:'wave',src=k==='own'?own:'tops/'+TOPS[k][1];
  if($('topimg').getAttribute('src')!==src)$('topimg').src=src;$('topimg').style.objectPosition=TOPS[k]?.[2]||'50% 50%';
  const row=(id,name,src,pos)=>`<button data-top="${id}" aria-pressed="${id===k}"><img src="${esc(src)}" alt="" style="object-position:${pos}">${name}</button>`;
@@ -399,7 +397,7 @@ const delItem=async()=>{const id=cur,d=items.get(id);if(!d)return;const pairs=[.
  toast('Deleted',async()=>{clearTimeout(end);try{await db.doc('items/'+id).set(d);items.set(id,d);for(const[k,o]of pairs){await db.doc('outfits/'+k).set(o);outfits.set(k,o)}draw();toast('It’s back')}catch(x){fail(x)}})}catch(x){fail(x)}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.top){if(!topReady&&db){toast('Still opening. Try again in a moment.');return}setTop({pick:d.top});menu(false);$('topbtn').focus()}
- else if(b.id==='viewbtn'){const to=isPc()?'ph':'pc';if(to==='pc'&&innerWidth<620){toast('Make the window wider to see the computer view.');return}want=to;try{localStorage.setItem('view',to)}catch{}applyView()}
+
  else if(b.id==='topbtn')menu($('tops').hidden);
  else if(b.id==='topnew'){menu(false);$('f-top').click()}
  else if(d.go){if(d.go==='add'&&view==='add')return;go(d.go)}
