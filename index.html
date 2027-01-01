@@ -89,7 +89,8 @@ dialog{border:0;border-radius:6px;padding:18px;width:min(100% - 24px,400px);colo
 .pc #outfit:has(.stage,.fits,.big){grid-template-columns:auto minmax(0,440px);grid-template-rows:repeat(8,auto) 1fr;gap:16px 40px;align-items:start}.pc #outfit:has(.stage,.fits,.big)>*{grid-column:2}.pc #outfit>#modes{grid-column:1/-1!important;justify-content:flex-start}.pc #outfit>:is(.stage,.fits,.big){grid-column:1!important;grid-row:2/-1;margin:0}
 .pc #me{width:min(42vw,max(200px,calc((100vh - 330px)*.75)))}.pc .stage{width:max-content}.pc .crow{overflow:visible;margin:0;padding:0}.pc .crow .seg{flex-wrap:wrap}.pc .strip{width:min(42vw,440px);contain:inline-size}.pc .big{width:min(58vh,42vw)}.pc #outfit:has(.big)>.big{grid-row:1/-1!important}.pc .fits{--rh:max(170px,calc((100vh - 220px)/2));width:min(42vw,calc(var(--rh)*1.5))}.pc .front,.pc .parts{margin:0}
 @media(max-width:899px){.pc nav .w{width:104px;left:-104px;padding:16px 8px}.pc nav .w::after{width:20px}.pc nav .w button{flex-direction:column;gap:3px;font-size:15px;border-radius:12px}.pc main .w{padding-inline:20px}.pc #form{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none}.pc #form>*,.pc #form>#shotbox{grid-column:1;grid-row:auto}.pc #outfit:has(.stage,.fits,.big){column-gap:28px}}
-#bkmenu svg{width:24px;height:24px;flex:none}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fdf1d6;border-radius:6px;padding:10px 14px;font-size:15px}.bar p{flex:1 1 100%}.bar button{background:#fff;min-height:40px;font-size:15px}.bar[hidden]{display:none}.bkb{display:grid;gap:8px;margin-top:16px}#bkd p+p{margin-top:8px}#bkd [hidden]{display:none}header .w{padding-top:max(16px,env(safe-area-inset-top))}</style></head><body>
+#bkmenu svg{width:24px;height:24px;flex:none}.bkb{display:grid;gap:8px;margin-top:16px}#bkd p+p{margin-top:8px}#bkd [hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fdf1d6;border-radius:6px;padding:10px 14px;font-size:15px}.bar p{flex:1 1 100%}.bar button{background:#fff;min-height:40px;font-size:15px}.bar[hidden]{display:none}header .w{padding-top:max(16px,env(safe-area-inset-top))}</style></head><body>
 <main id="main">
 <header id="top"><img id="topimg" src="tops/wave.jpg" alt=""><div class="w"><h1 id="title">My closet</h1><button type="button" id="bkbtn" aria-label="Save or import" title="Save or import" aria-expanded="false" aria-controls="bkmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500Q3 3 4.500 3H17l4 4v12.500q0 1.500-1.500 1.500h-15Q3 21 3 19.500z" fill="#1c2f57"/><path d="M7 3h9v6H7z" fill="#fff"/><path d="M12.500 4.200h2v3.600h-2z" fill="#d7361c"/><path d="M6 12.500h12V21H6z" fill="#fff"/><path d="M8 15h8M8 18h8" stroke="#1c2f57" stroke-width="1.300"/></svg></button><button id="topbtn" aria-label="Change the picture" title="Change the picture" aria-expanded="false" aria-controls="tops"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.500" r="1.600" fill="#d7361c" stroke="none"/><path d="m3.500 17 5.500-6 4.500 5 2.500-2.500 4.500 4"/></svg></button><div id="bkmenu" role="group" aria-label="Save or import" hidden><button type="button" id="bksaveall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3-3 1.400 1.400L12 15.800l-5.400-5.400L8 9l3 3zM4 17h2v2h12v-2h2v4H4z"/></svg>Save my closet</button><button type="button" id="bkopen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 16h2V7l3 3 1.400-1.400L12 3.200 6.600 8.600 8 10l3-3zM4 17h2v2h12v-2h2v4H4z"/></svg>Import my closet</button></div><div id="tops" role="group" aria-label="Picture at the top" hidden></div></div></header>
 <section id="v-closet"><div class="w body">
@@ -133,9 +134,28 @@ dialog{border:0;border-radius:6px;padding:18px;width:min(100% - 24px,400px);colo
 <dialog id="bkd" aria-labelledby="bkh"><h2 id="bkh">Save my closet</h2>
 <div id="bk1"><p id="bkprog" role="status"></p><div class="bkb"><button type="button" id="bkx">Cancel</button></div></div>
 <div id="bk2" hidden><p id="bkready"></p><p class="note">The file has everything you have added: clothes, photos, categories, favourites, outfits and packing lists. Keep it somewhere else than on this device, for example in Google Drive.</p><p class="note" id="bklast"></p><div class="bkb"><button type="button" class="pri" id="bkshare">Send to Google Drive or another app</button><button type="button" class="pri" id="bksave">Save on this device</button><button type="button" id="bkx2">Cancel</button></div></div>
-<div id="bk3" hidden><p id="bkask"></p><p class="note" id="bkkeep">Clothes that are only on this device are kept. If a piece is in both places, the one in the file is used.</p><div class="bkb"><button type="button" class="pri" id="bkdo">Import</button><button type="button" id="bkx3">Cancel</button></div></div>
+<div id="bk3" hidden><p id="bkask"></p><p class="note" id="bkkeep">Clothes that are already here are kept. If a piece is in both places, the one in the file is used.</p><div class="bkb"><button type="button" class="pri" id="bkdo">Import</button><button type="button" id="bkx3">Cancel</button></div></div>
 </dialog><input type="file" id="f-bk" accept=".txt,text/plain" hidden>
 <div id="toast" role="status" hidden></div>
+<script>// the closet file: a text file. Line 1 is the clothes, then one line for each photo.
+const ClosetFile=(()=>{const C=['items','outfits','packs','prefs'];
+ const b64=b=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>n(r.error);r.readAsDataURL(b)});
+ const used=m=>{const s=new Set();for(const d of m.items.values())for(const k of['alone','worn'])if(d[k])s.add(d[k]);const o=m.prefs.get('top')?.own;if(o)s.add(o);return s};
+ const make=async(mem,photo,tell)=>{const ids=[...used(mem)],docs={};for(const c of C)docs[c]=Object.fromEntries(mem[c]);
+  const parts=[JSON.stringify({closet:1,at:Date.now(),photos:ids.length,docs})+'\n'];let n=0;
+  for(const id of ids){const b=await photo(id);if(b)parts.push(new Blob([id+' '+(b.type||'image/jpeg')+' '+await b64(b)+'\n']));tell?.(++n,ids.length)}
+  parts.push('end\n');const d=new Date(),p=x=>String(x).padStart(2,'0');
+  return new File(parts,`my-closet-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.txt`,{type:'text/plain'})};
+ async function*lines(file){let at=0,rest='';const dec=new TextDecoder(),step=1<<20;while(at<file.size){const s=rest+dec.decode(await file.slice(at,at+=step).arrayBuffer(),{stream:true}),a=s.split('\n');rest=a.pop();yield*a}if(rest)yield rest}
+ const head=async f=>{for await(const l of lines(f)){let h;try{h=JSON.parse(l)}catch{}if(h?.closet!==1||!h.docs||typeof h.docs.items!=='object')throw new Error('other');return h}throw new Error('other')};
+ const okId=x=>/^[\w-]{1,80}$/.test(x);
+ // the whole file is read and checked before anything is stored
+ const read=async(f,tell)=>{const h=await head(f),ph=[];let first=true,end=false;
+  for await(const l of lines(f)){if(first){first=false;continue}if(l==='end'){end=true;break}const a=l.indexOf(' '),b=l.indexOf(' ',a+1),id=l.slice(0,a),type=l.slice(a+1,b);if(!okId(id)||!/^image\/(jpeg|png|webp)$/.test(type))throw new Error('broken');
+   ph.push([id,new Blob([Uint8Array.from(atob(l.slice(b+1)),c=>c.charCodeAt(0))],{type})]);tell?.(ph.length,h.photos)}
+  if(!end)throw new Error('broken');return{h,ph}};
+ return{C,used,make,head,read,okId}})();
+</script>
 <script src="store.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -475,4 +495,5 @@ const dead=()=>{clearTimeout(slow);$('status').hidden=false;$('status').textCont
  db.collection('packs').onSnapshot(s=>{packs=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)packsReady=true;if(view==='pack')rPack()},dead)})();
 // keep what was typed when the page updates itself
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({name:$('name').value,size:$('size').value,kind:draft.kind||'',fit:draft.fit||'',like:draft.like||0,colour:draft.colour,season:draft.season,occasion:draft.occasion,pants:draft.pants,tops:draft.tops,pack:$('packname').value,edit:!!draft.id}));hot?.ready?.(d=>{if(kept&&view==='add')return;if(d?.pack)$('packname').value=d.pack;if(d&&!d.edit&&(d.name||d.size||d.kind||d.fit||d.like||d.colour?.length||d.season?.length||d.occasion?.length))fill({colour:d.colour,season:d.season,occasion:d.occasion,pants:d.pants,tops:d.tops,kind:d.kind,name:d.name,size:d.size,fit:d.fit,like:d.like})});
-}</script><script src="extra.js"></script></body></html>
+}</script>
+<script src="extra.js"></script></body></html>
